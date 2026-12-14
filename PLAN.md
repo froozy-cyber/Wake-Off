@@ -24,7 +24,7 @@ Create repository structure, XcodeGen project, GitHub Actions workflow, and empt
 - [x] `PulseControlApp.swift` — `@main` entry point
 - [x] `ContentView.swift` — Placeholder UI with feature list
 - [x] `Info.plist` — Bundle metadata, ATS arbitrary loads allowed
-- [x] `PulseControl.entitlements` — Minimal (keychain group, network client, sandbox)
+- [x] `PulseControl.entitlements` — Minimal (keychain-access-groups only; removed macOS app-sandbox)
 - [x] `Assets.xcassets/AppIcon.appiconset/Contents.json` — Icon slot structure
 - [x] `Configs/Debug.xcconfig` & `Release.xcconfig` — No signing overrides
 
@@ -51,15 +51,16 @@ Create repository structure, XcodeGen project, GitHub Actions workflow, and empt
 - [x] `PROGRESS.md` — This tracking file
 
 ### Go Module Placeholders
-- [ ] `agent/go.mod` — Module `github.com/user/pulsecontrol/agent`
-- [ ] `helper/go.mod` — Module `github.com/user/pulsecontrol/helper`
-- [ ] Local verification: `go mod tidy` in both directories
+- [x] `agent/go.mod` — Module `github.com/user/pulsecontrol/agent`
+- [x] `helper/go.mod` — Module `github.com/user/pulsecontrol/helper`
+- [ ] Local verification: `go mod tidy` in both directories (run on Windows)
 
 ### CI Execution
-- [ ] Commit all files
-- [ ] Push to GitHub (single push, grouped changes)
-- [ ] `gh run watch` — monitor build
-- [ ] If failed: `gh run view --log-failed` → fix → repeat (max 8 iterations)
+- [x] Commit all files (90b80ac + 43cb742)
+- [x] Push to GitHub completed (single push)
+- [x] CI triggered - monitor at https://github.com/froozy-cyber/Wake-Off/actions
+- [ ] `gh run watch` — monitor build (run manually after `gh auth login`)
+- [ ] If failed: `gh run view --log-failed` → fix → commit → push → repeat (max 8 iterations)
 - [ ] Verify artifact: download .ipa, unzip, confirm `Payload/PulseControl.app/`
 
 ### Acceptance Criteria (All Required)

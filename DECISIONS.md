@@ -15,6 +15,7 @@
 | 009 | **Bundle ID**: `com.pulsecontrol.app` | Unique, descriptive, follows reverse-DNS convention | `com.example.pulsecontrol` (placeholder) |
 | 010 | **App Transport Security**: `NSAllowsArbitraryLoads = YES` | Agent runs on Tailscale/localhost with self-signed cert; no public CA | Certificate pinning only (Stage 2+); per-domain exceptions |
 | 011 | **Entitlements**: Minimal (keychain group, network client, sandbox) | No paid account features (push, multicast, app groups, network extensions) | Full entitlements (requires paid account) |
+| 015 | **Entitlements fix**: Removed `com.apple.security.app-sandbox` and `com.apple.security.network.server` | macOS-only entitlements cause build warnings/errors on iOS; unsigned Feather build needs only keychain-access-groups | Keep macOS entitlements (risk of CI failure); add iOS-specific entitlements (requires paid account for some) |
 | 012 | **Go modules**: `agent/` and `helper/` separate `go.mod` | Independent versioning, builds, dependencies; helper is optional | Single go.mod at root (couples unrelated components) |
 | 013 | **CI artifact retention**: IPA 30 days, dSYM 7 days | IPA needed for Feather install within signing window; dSYM for crash analysis if needed | No artifacts; longer retention (storage costs) |
 | 014 | **Branch strategy**: Direct push to main, gh run watch loop | Solo project, fast iteration; PRs add overhead | Feature branches + PRs (standard team flow) |

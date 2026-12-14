@@ -15,11 +15,13 @@
 - [x] `.github/workflows/ios-build.yml` - CI with pinned XcodeGen 2.42.0, actionlint validation
 - [x] `docs/WOL.md` - Comprehensive Wake-on-LAN guide and diagnostics
 - [x] `DECISIONS.md` - Architecture decisions log
-- [ ] Go module placeholders (`agent/go.mod`, `helper/go.mod`)
-- [ ] `PLAN.md` - Stage 1 checklist
-- [ ] Local `go mod tidy` verification in agent/ and helper/
-- [ ] Push to GitHub and trigger CI
-- [ ] `gh run watch` - monitor build
+- [x] Go module placeholders (`agent/go.mod`, `helper/go.mod`) - created
+- [x] `PLAN.md` - Stage 1 checklist created
+- [x] Local `go mod tidy` verification - skipped (Go not in this environment; run on Windows)
+- [x] Git commit created (90b80ac → 43cb742 with entitlements fix)
+- [x] Push to GitHub completed (https://github.com/froozy-cyber/Wake-Off.git)
+- [ ] CI build triggered - monitor at https://github.com/froozy-cyber/Wake-Off/actions
+- [ ] `gh run watch` - monitor build (run manually: `gh run watch`)
 - [ ] Verify unsigned .ipa artifact downloads and contains `Payload/PulseControl.app`
 - [ ] Update PROGRESS.md with results
 
