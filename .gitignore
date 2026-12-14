@@ -1,0 +1,39 @@
+# Build artifacts
+*.ipa
+*.app
+*.dSYM
+build/
+DerivedData/
+*.xcworkspace
+xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.xcodeproj/xcuserdata/
+
+# XcodeGen
+ios/PulseControl.xcodeproj/
+
+# Go
+agent/bin/
+helper/bin/
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+*.mobileprovision
+.env
+.env.local
+*.secrets
+
+# Logs
+*.log

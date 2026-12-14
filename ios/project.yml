@@ -1,0 +1,99 @@
+name: PulseControl
+project:
+  basePath: .
+  projectRoot: .
+  settings:
+    base:
+      SWIFT_VERSION: "5.9"
+      IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+      CODE_SIGNING_ALLOWED: "NO"
+      CODE_SIGN_IDENTITY: ""
+      PROVISIONING_PROFILE_SPECIFIER: ""
+      DEVELOPMENT_TEAM: ""
+      GENERATE_INFOPLIST_FILE: "YES"
+      INFOPLIST_KEY_CFBundleDisplayName: "PulseControl"
+      INFOPLIST_KEY_CFBundleIdentifier: "com.pulsecontrol.app"
+      INFOPLIST_KEY_CFBundleShortVersionString: "1.0.0"
+      INFOPLIST_KEY_CFBundleVersion: "1"
+      INFOPLIST_KEY_UILaunchScreen: ""
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+      INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      INFOPLIST_KEY_NSAppTransportSecurity: "YES"
+      INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: "YES"
+      INFOPLIST_KEY_NSAppTransportSecurity_NSExceptionDomains: "{}"
+      INFOPLIST_KEY_UIBackgroundModes: ""
+      INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
+      SWIFT_STRICT_CONCURRENCY: "complete"
+      ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+      CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: "YES"
+      CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: "YES"
+      CLANG_WARN_DOCUMENTATION_COMMENTS: "YES"
+      GCC_WARN_INHIBIT_ALL_WARNINGS: "NO"
+      GCC_WARN_ABOUT_RETURN_TYPE: "YES"
+      GCC_WARN_UNUSED_VARIABLE: "YES"
+      SWIFT_WARN_LONG_EXPRESSION_TYPE: "YES"
+      SWIFT_WARN_UNUSED_IMPORT: "YES"
+      SWIFT_WARN_UNUSED_RESULT: "YES"
+
+targets:
+  PulseControl:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: .
+        excludes:
+          - "*.md"
+          - "project.yml"
+          - ".git"
+          - ".github"
+          - "agent"
+          - "helper"
+          - "docs"
+    resources:
+      - path: Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "com.pulsecontrol.app"
+        PRODUCT_NAME: "PulseControl"
+        INFOPLIST_FILE: "Info.plist"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+
+schemes:
+  PulseControl:
+    build:
+      targets:
+        PulseControl: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PulseControlTests
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+fileGroups:
+  - name: Assets
+    path: Assets.xcassets
+    type: folder
+
+configFiles:
+  Debug: Configs/Debug.xcconfig
+  Release: Configs/Release.xcconfig
+
+configs:
+  Debug: debug
+  Release: release
+
+options:
+  bundleIdPrefix: "com.pulsecontrol"
+  deploymentTarget:
+    iOS: "17.0"
+  swiftVersion: "5.9"
+  xcodeVersion: "15.4"

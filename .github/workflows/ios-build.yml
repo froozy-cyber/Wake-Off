@@ -1,0 +1,119 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  XCODEGEN_VERSION: "2.42.0"
+  SCHEME: "PulseControl"
+  CONFIGURATION: "Release"
+  BUNDLE_ID: "com.pulsecontrol.app"
+
+jobs:
+  build:
+    name: Build Unsigned IPA
+    runs-on: macos-14
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen@${{ env.XCODEGEN_VERSION }}
+          echo "xcodegen version: $(xcodegen --version)"
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Show project structure
+        working-directory: ios
+        run: ls -la PulseControl.xcodeproj/
+
+      - name: Build with xcodebuild
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -scheme ${{ env.SCHEME }} \
+            -configuration ${{ env.CONFIGURATION }} \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM="" \
+            -quiet \
+            build
+
+      - name: Verify app bundle
+        working-directory: ios
+        run: |
+          APP_PATH="build/Build/Products/${{ env.CONFIGURATION }}-iphoneos/PulseControl.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::App bundle not found at $APP_PATH"
+            find build -name "*.app" -type d
+            exit 1
+          fi
+          echo "App bundle found: $APP_PATH"
+          ls -la "$APP_PATH"
+
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          APP_PATH="build/Build/Products/${{ env.CONFIGURATION }}-iphoneos/PulseControl.app"
+          PAYLOAD_DIR="Payload"
+          mkdir -p "$PAYLOAD_DIR"
+          cp -R "$APP_PATH" "$PAYLOAD_DIR/"
+          zip -r PulseControl.ipa "$PAYLOAD_DIR"
+          echo "IPA created: $(pwd)/PulseControl.ipa"
+          ls -lh PulseControl.ipa
+
+      - name: Verify IPA structure
+        working-directory: ios
+        run: |
+          unzip -l PulseControl.ipa | head -20
+          if ! unzip -l PulseControl.ipa | grep -q "Payload/PulseControl.app"; then
+            echo "::error::IPA does not contain Payload/PulseControl.app"
+            exit 1
+          fi
+          echo "IPA structure verified"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseControl-unsigned-ipa
+          path: ios/PulseControl.ipa
+          retention-days: 30
+
+      - name: Upload dSYM (if exists)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseControl-dsym
+          path: ios/build/Build/Products/${{ env.CONFIGURATION }}-iphoneos/*.dSYM
+          retention-days: 7
+          if-no-files-found: ignore
+
+  validate:
+    name: Validate Workflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install actionlint
+        run: |
+          curl -sLO https://github.com/rhysd/actionlint/releases/download/v1.7.4/actionlint_v1.7.4_linux_amd64.tar.gz
+          tar xzf actionlint_v1.7.4_linux_amd64.tar.gz
+          sudo mv actionlint /usr/local/bin/
+
+      - name: Lint workflow
+        run: actionlint .github/workflows/ios-build.yml
